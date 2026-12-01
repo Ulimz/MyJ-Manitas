@@ -677,6 +677,27 @@ a:focus-visible, button:focus-visible, summary:focus-visible{
 .contacto .eyebrow{ color: var(--dorado); }
 .contacto__actions{ display: flex; flex-wrap: wrap; gap: 16px; }
 .contacto .contacto__note{ font-size: 0.85rem; margin: 20px 0 0; }
+.contacto__resenas{
+  margin-top: 28px;
+  padding-top: 22px;
+  border-top: 1px solid rgba(255,255,255,0.2);
+}
+.contacto .contacto__resenas p{ margin: 0 0 14px; font-size: 0.95rem; }
+.contacto__resenas-links{ display: flex; flex-wrap: wrap; gap: 12px; }
+.resenas-link{
+  display: inline-flex;
+  align-items: center;
+  padding: 10px 20px;
+  border-radius: 50px;
+  border: 1px solid rgba(255,255,255,0.45);
+  color: var(--blanco);
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: background var(--transition), color var(--transition), transform var(--transition);
+}
+.resenas-link:hover{ background: var(--blanco); color: var(--azul-oscuro); transform: translateY(-2px); }
+.resenas-link--destacado{ border-color: var(--dorado); color: var(--dorado); }
+.resenas-link--destacado:hover{ background: var(--dorado); color: var(--negro); }
 .contacto__guide{
   padding: 32px;
   border: 1px solid rgba(255,255,255,0.2);
