@@ -1,0 +1,168 @@
+/* =========================================================
+   DECORACIÓN NAVIDEÑA (temporal) — solo actúa con la clase .navidad,
+   que js/navidad.js pone del 1 de diciembre al 6 de enero.
+   ========================================================= */
+
+/* Guirnalda de luces bajo la cabecera */
+.navidad .navidad-guirnalda{
+  position: absolute;
+  left: 0; right: 0;
+  bottom: -18px;
+  height: 22px;
+  display: flex;
+  justify-content: space-between;
+  padding: 0 6px;
+  overflow: hidden;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 22px 8px at 50% 0, transparent 70%, #1f5130 72%, #1f5130 86%, transparent 88%) 0 0 / 44px 10px repeat-x;
+}
+.navidad .navidad-bombilla{
+  position: relative;
+  flex: 0 0 auto;
+  width: 9px; height: 14px;
+  margin-top: 6px;
+  border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+  background: #ff4b4b;
+  box-shadow: 0 0 8px 2px rgba(255,75,75,.75);
+  animation: navidadParpadeo 1.6s ease-in-out infinite;
+}
+.navidad .navidad-bombilla::before{
+  content: "";
+  position: absolute;
+  top: -4px; left: 2px;
+  width: 5px; height: 5px;
+  border-radius: 1px;
+  background: #3a3f47;
+}
+.navidad .navidad-bombilla:nth-child(4n+2){ background: #ffd23f; box-shadow: 0 0 8px 2px rgba(255,210,63,.75); animation-delay: .4s; }
+.navidad .navidad-bombilla:nth-child(4n+3){ background: #3fd27a; box-shadow: 0 0 8px 2px rgba(63,210,122,.75); animation-delay: .8s; }
+.navidad .navidad-bombilla:nth-child(4n){   background: #3fa8ff; box-shadow: 0 0 8px 2px rgba(63,168,255,.75); animation-delay: 1.2s; }
+.navidad .navidad-bombilla:nth-child(n+25){ display: none; }
+@media (min-width: 721px){
+  .navidad .navidad-bombilla:nth-child(n+25){ display: block; }
+}
+@keyframes navidadParpadeo{
+  0%, 100%{ opacity: 1; }
+  50%{ opacity: .35; box-shadow: none; }
+}
+
+/* Gorros de Papá Noel */
+.navidad .brand,
+.navidad .hero__plate{ position: relative; }
+.navidad .navidad-gorro{
+  position: absolute;
+  pointer-events: none;
+  z-index: 2;
+  filter: drop-shadow(0 3px 4px rgba(0,0,0,.45));
+}
+.navidad .navidad-gorro svg{ display: block; width: 100%; height: auto; }
+.navidad .navidad-gorro--cabecera{
+  width: 34px;
+  left: -8px; top: -12px;
+  transform: rotate(-22deg);
+}
+.navidad .navidad-gorro--hero{
+  width: 40%;
+  left: 18%; top: -9%;
+  transform: rotate(-18deg);
+  animation: navidadFlotar 4s ease-in-out infinite;
+}
+@keyframes navidadFlotar{
+  0%, 100%{ transform: translateY(0) rotate(-18deg); }
+  50%{ transform: translateY(-10px) rotate(-18deg); }
+}
+
+/* Banner «Felices fiestas» */
+.navidad .navidad-banner{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  margin: 0 0 22px;
+  padding: 12px 22px;
+  border: 2px solid rgba(255,255,255,.85);
+  border-radius: 14px;
+  background: linear-gradient(135deg, rgba(178,24,32,.92), rgba(120,12,20,.92));
+  box-shadow: 0 8px 24px rgba(0,0,0,.35);
+  color: #fff;
+  text-align: center;
+}
+.navidad .navidad-banner__titulo{
+  font-family: var(--font-heading);
+  font-size: 1.35rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+.navidad .navidad-banner__texto{
+  font-size: .9rem;
+  font-weight: 600;
+}
+
+/* Botón de música */
+.navidad-musica{
+  position: fixed;
+  left: 20px;
+  bottom: 20px;
+  z-index: 999;
+  width: 56px; height: 56px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: #c1121f;
+  color: #fff;
+  font-size: 1.6rem;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 8px 22px rgba(0,0,0,.35);
+  transition: transform .2s ease, background .2s ease;
+}
+.navidad-musica:hover{ transform: scale(1.08); }
+.navidad-musica:focus-visible{ outline: 3px solid var(--dorado); outline-offset: 3px; }
+.navidad-musica::after{
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: 50%;
+  border: 2px solid rgba(255,255,255,.8);
+  animation: navidadPulso 2s ease-out infinite;
+}
+@keyframes navidadPulso{
+  0%{ transform: scale(1); opacity: .9; }
+  100%{ transform: scale(1.6); opacity: 0; }
+}
+.navidad-musica.is-sonando{ background: #1f7a3f; }
+.navidad-musica.is-sonando::after{ display: none; }
+.navidad-musica.is-sonando .navidad-musica__icono{
+  display: inline-block;
+  animation: navidadNota 1s ease-in-out infinite;
+}
+@keyframes navidadNota{
+  0%, 100%{ transform: translateY(0); }
+  50%{ transform: translateY(-4px); }
+}
+
+/* Nieve */
+.navidad-nieve{
+  position: fixed;
+  inset: 0;
+  z-index: 1001;
+  pointer-events: none;
+}
+
+@media (max-width: 720px){
+  .navidad-musica{
+    left: 12px;
+    bottom: calc(max(12px, env(safe-area-inset-bottom)) + 66px);
+    width: 50px; height: 50px;
+    font-size: 1.4rem;
+  }
+  .navidad .navidad-banner__titulo{ font-size: 1.1rem; }
+  .navidad .navidad-banner__texto{ font-size: .8rem; }
+}
+
+@media (prefers-reduced-motion: reduce){
+  .navidad .navidad-bombilla,
+  .navidad .navidad-gorro--hero,
+  .navidad-musica .navidad-musica__icono,
+  .navidad-musica::after{ animation: none !important; }
+}
